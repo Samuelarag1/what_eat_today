@@ -1,6 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 
-import { cardShadow, palette, radius, spacing } from "@/lib/theme";
+import { Ionicons } from "@expo/vector-icons";
+
+import { palette, radius, spacing, touchTarget } from "@/lib/theme";
 
 type IngredientChipProps = {
   emoji: string;
@@ -11,51 +13,40 @@ type IngredientChipProps = {
 
 export function IngredientChip({ emoji, label, selected, onPress }: IngredientChipProps) {
   return (
-    <Pressable onPress={onPress} style={[styles.card, selected && styles.cardSelected]}>
-      <View style={[styles.iconWrap, selected && styles.iconWrapSelected]}>
-        <Text style={styles.emoji}>{emoji}</Text>
-      </View>
-      <Text style={[styles.label, selected && styles.labelSelected]}>{label}</Text>
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityLabel={label}
+      accessibilityState={{ checked: selected }}
+      aria-checked={selected}
+      onPress={onPress}
+      style={({ pressed }) => [styles.chip, selected && styles.selected, pressed && styles.pressed]}
+    >
+      <Text style={styles.emoji}>{emoji}</Text>
+      <Text style={styles.label}>{label}</Text>
+      <Ionicons
+        name={selected ? "checkmark-circle" : "add"}
+        size={18}
+        color={selected ? palette.teal : palette.inkMuted}
+      />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    width: "48%",
-    minHeight: 84,
-    padding: spacing.md,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: palette.softBorder,
-    backgroundColor: "rgba(15, 61, 62, 0.82)",
-    gap: spacing.sm,
-    ...cardShadow
-  },
-  cardSelected: {
-    borderColor: palette.amber,
-    backgroundColor: "rgba(242, 183, 80, 0.16)"
-  },
-  iconWrap: {
-    width: 42,
-    height: 42,
-    borderRadius: radius.pill,
+  chip: {
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "rgba(255, 247, 234, 0.1)"
+    gap: spacing.xs,
+    minHeight: touchTarget,
+    paddingLeft: spacing.sm,
+    paddingRight: spacing.sm,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: palette.border,
+    backgroundColor: palette.surface
   },
-  iconWrapSelected: {
-    backgroundColor: palette.white
-  },
-  emoji: {
-    fontSize: 24
-  },
-  label: {
-    color: palette.white,
-    fontSize: 14,
-    fontWeight: "700"
-  },
-  labelSelected: {
-    color: palette.cream
-  }
+  selected: { borderColor: palette.teal, backgroundColor: palette.amberSoft },
+  pressed: { opacity: 0.7 },
+  emoji: { fontSize: 20 },
+  label: { color: palette.ink, fontSize: 16, fontWeight: "500" }
 });

@@ -1,31 +1,32 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { radius, spacing, palette } from "@/lib/theme";
+import { palette, radius, touchTarget } from "@/lib/theme";
 import { Locale } from "@/types/domain";
 
-type LanguageToggleProps = {
-  locale: Locale;
-  esLabel: string;
-  enLabel: string;
-  onChange: (locale: Locale) => void;
-};
+type LanguageToggleProps = { locale: Locale; onChange: (locale: Locale) => void };
 
-export function LanguageToggle({ locale, esLabel, enLabel, onChange }: LanguageToggleProps) {
+const options: { locale: Locale; label: string; name: string }[] = [
+  { locale: "es", label: "ES", name: "Español" },
+  { locale: "en", label: "EN", name: "English" }
+];
+
+export function LanguageToggle({ locale, onChange }: LanguageToggleProps) {
   return (
-    <View style={styles.container}>
-      {([
-        ["es", esLabel],
-        ["en", enLabel]
-      ] as const).map(([nextLocale, label]) => {
-        const selected = locale === nextLocale;
+    <View accessibilityRole="radiogroup" style={styles.container}>
+      {options.map((option) => {
+        const selected = option.locale === locale;
 
         return (
           <Pressable
-            key={nextLocale}
-            onPress={() => onChange(nextLocale)}
-            style={[styles.option, selected && styles.optionSelected]}
+            key={option.locale}
+            accessibilityRole="radio"
+            accessibilityLabel={option.name}
+            accessibilityState={{ checked: selected }}
+            aria-checked={selected}
+            onPress={() => onChange(option.locale)}
+            style={[styles.option, selected && styles.selected]}
           >
-            <Text style={[styles.optionLabel, selected && styles.optionLabelSelected]}>{label}</Text>
+            <Text style={[styles.label, selected && styles.labelSelected]}>{option.label}</Text>
           </Pressable>
         );
       })}
@@ -34,29 +35,15 @@ export function LanguageToggle({ locale, esLabel, enLabel, onChange }: LanguageT
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    alignSelf: "flex-start",
-    padding: 4,
-    borderRadius: radius.pill,
-    backgroundColor: "rgba(255, 247, 234, 0.12)",
-    borderWidth: 1,
-    borderColor: palette.border
-  },
+  container: { flexDirection: "row", borderRadius: radius.pill, backgroundColor: palette.surfaceMuted },
   option: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
+    minWidth: touchTarget,
+    minHeight: touchTarget,
+    alignItems: "center",
+    justifyContent: "center",
     borderRadius: radius.pill
   },
-  optionSelected: {
-    backgroundColor: palette.white
-  },
-  optionLabel: {
-    color: palette.white,
-    fontSize: 13,
-    fontWeight: "700"
-  },
-  optionLabelSelected: {
-    color: palette.ink
-  }
+  selected: { backgroundColor: palette.teal },
+  label: { color: palette.ink, fontSize: 14, fontWeight: "700" },
+  labelSelected: { color: palette.onTeal }
 });

@@ -47,16 +47,36 @@ export interface Ingredient {
   label: LocalizedText;
   category: IngredientCategory;
   tags: string[];
+  /** Other names people may search for. */
+  aliases?: string[];
+}
+
+/** A recipe written by the server, in the language the app had at that moment. */
+export interface GeneratedRecipe {
+  locale: Locale;
+  title: string;
+  summary: string;
+  servings: number;
+  durationMinutes: number;
+  difficulty: RecipeDifficultyKey;
+  badge: RecipeBadgeKey;
+  ingredients: { id: string; quantity: string }[];
+  steps: string[];
 }
 
 export interface StoredRecipe {
   id: string;
   batchId: string;
-  templateId: RecipeTemplateId;
+  /** Set on recipes made on the device. */
+  templateId?: RecipeTemplateId;
+  /** Set on recipes made by the server. */
+  generated?: GeneratedRecipe;
   ingredientIds: string[];
   selectedIngredientIds: string[];
   createdAt: string;
   isFavorite: boolean;
+  /** Favorite kept after the user cleared the history. */
+  hiddenFromHistory?: boolean;
 }
 
 export interface MaterializedRecipe {
@@ -64,7 +84,8 @@ export interface MaterializedRecipe {
   batchId: string;
   title: string;
   summary: string;
-  ingredients: string[];
+  ingredients: { id: string; emoji: string; name: string; quantity?: string }[];
+  servings?: number;
   steps: string[];
   durationMinutes: number;
   difficulty: RecipeDifficultyKey;
@@ -79,46 +100,47 @@ export interface RecipeTemplateContext {
   byCategory: Partial<Record<IngredientCategory, Ingredient[]>>;
 }
 
+type StringMap<Keys extends string> = Record<Keys, string>;
+
 export interface AppStrings {
-  home: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    offlineBadge: string;
-    searchPlaceholder: string;
-    selectedTitle: string;
-    availableTitle: string;
-    selectedEmpty: string;
-    clearSelection: string;
-    generate: string;
-    helper: string;
-    pantryNote: string;
-    needMoreIngredients: string;
-    generatedTitle: string;
-    favoritesTitle: string;
-    historyTitle: string;
-    emptySearch: string;
-    emptyHistory: string;
-    emptyFavorites: string;
-    clearHistory: string;
-    localeEs: string;
-    localeEn: string;
-    generating: string;
-    generatedReady: string;
+  tabs: StringMap<"cook" | "favorites" | "history">;
+  cook: StringMap<
+    | "title"
+    | "subtitle"
+    | "searchPlaceholder"
+    | "clearSearch"
+    | "allCategories"
+    | "emptySearchTitle"
+    | "emptySearchText"
+    | "showAll"
+    | "clearSelection"
+    | "remove"
+    | "seeIdeas"
+    | "pickOneMore"
+    | "generating"
+    | "cancel"
+  >;
+  ideas: StringMap<"offlineNotice" | "with" | "missingTitle" | "missingText" | "goCook"> & {
+    title: (count: number) => string;
   };
-  recipe: {
-    ingredients: string;
-    steps: string;
-    open: string;
-    close: string;
-    toggleFavorite: string;
-    toggledFavorite: string;
-    minutes: string;
-    difficultyEasy: string;
-    difficultyMedium: string;
-    createdAt: string;
-    noConnection: string;
-    detailTitle: string;
-  };
+  favorites: StringMap<"emptyTitle" | "emptyText">;
+  history: StringMap<"clear" | "cleared" | "undo" | "emptyTitle" | "emptyText">;
+  recipe: StringMap<
+    | "ingredients"
+    | "steps"
+    | "stepsHint"
+    | "pantryNote"
+    | "servings"
+    | "aiNote"
+    | "back"
+    | "addFavorite"
+    | "removeFavorite"
+    | "minutes"
+    | "difficultyEasy"
+    | "difficultyMedium"
+    | "missingTitle"
+    | "missingText"
+  >;
+  categories: Record<IngredientCategory, string>;
   badges: Record<RecipeBadgeKey, string>;
 }

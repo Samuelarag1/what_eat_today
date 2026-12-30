@@ -34,7 +34,7 @@ const fruitIds = ["apple", "orange", "grapes", "strawberries", "banana", "waterm
 const wrapIds = ["tortilla-wheat", "tortilla-corn"];
 const herbIds = ["basil", "parsley"];
 
-function createId(prefix: string) {
+export function createRecipeId(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
@@ -98,7 +98,7 @@ function t(locale: Locale, spanish: string, english: string) {
 }
 
 function localizedName(locale: Locale, ingredientId: string) {
-  return ingredientMap.get(ingredientId)?.label[locale] ?? ingredientId;
+  return (ingredientMap.get(ingredientId)?.label[locale] ?? ingredientId).toLowerCase();
 }
 
 function localizedNames(locale: Locale, ingredientIds: string[]) {
@@ -121,16 +121,16 @@ const templates: RecipeTemplate[] = [
         pickByCategory(context, ["herb"], 1, ["eggs"])
       ),
     render: (_recipe, locale, ingredientIds) => {
-      const focus = preview(locale, ingredientIds.filter((id) => id !== "eggs")) || t(locale, "tu seleccion", "your ingredients");
+      const focus = preview(locale, ingredientIds.filter((id) => id !== "eggs")) || t(locale, "tu selección", "your ingredients");
 
       return {
-        title: t(locale, `Tortilla rapida con ${focus}`, `Quick omelette with ${focus}`),
-        summary: t(locale, "Una mezcla simple de sarten para resolver una comida en minutos.", "A simple skillet mix that solves a meal in minutes."),
+        title: t(locale, `Tortilla rápida con ${focus}`, `Quick omelette with ${focus}`),
+        summary: t(locale, "Una mezcla simple de sartén para resolver una comida en minutos.", "A simple skillet mix that solves a meal in minutes."),
         steps: [
-          t(locale, "Pica la parte vegetal y deja los huevos listos para batir.", "Chop the vegetables and get the eggs ready to whisk."),
-          t(locale, "Saltea primero lo mas firme hasta que tome aroma.", "Saute the firmest ingredients first until fragrant."),
-          t(locale, "Incorpora los huevos y cocina a fuego medio.", "Add the eggs and cook over medium heat."),
-          t(locale, "Dobla o revuelve y sirve enseguida.", "Fold or scramble it and serve right away.")
+          t(locale, "Picá la parte vegetal y dejá los huevos listos para batir.", "Chop the vegetables and get the eggs ready to whisk."),
+          t(locale, "Salteá primero lo más firme hasta que tome aroma.", "Saute the firmest ingredients first until fragrant."),
+          t(locale, "Incorporá los huevos y cociná a fuego medio.", "Add the eggs and cook over medium heat."),
+          t(locale, "Doblá o revolvé y serví enseguida.", "Fold or scramble it and serve right away.")
         ],
         durationMinutes: 12,
         difficulty: "easy",
@@ -152,12 +152,12 @@ const templates: RecipeTemplate[] = [
 
       return {
         title: t(locale, `Tostadas potentes de ${focus}`, `Loaded toast with ${focus}`),
-        summary: t(locale, "Ideal para desayuno fuerte, almuerzo rapido o cena liviana.", "Ideal for a strong breakfast, quick lunch, or lighter dinner."),
+        summary: t(locale, "Ideal para desayuno fuerte, almuerzo rápido o cena liviana.", "Ideal for a strong breakfast, quick lunch, or lighter dinner."),
         steps: [
-          t(locale, "Tuesta el pan hasta que quede firme.", "Toast the bread until crisp."),
-          t(locale, "Prepara un topping corto con lo cremoso y lo fresco.", "Build a short topping with creamy and fresh ingredients."),
-          t(locale, "Monta las tostadas en capas para sumar contraste.", "Layer the toast for better contrast."),
-          t(locale, "Termina con hierbas o mostaza si elegiste alguna.", "Finish with herbs or mustard if you selected them.")
+          t(locale, "Tostá el pan hasta que quede firme.", "Toast the bread until crisp."),
+          t(locale, "Prepará un topping corto con lo cremoso y lo fresco.", "Build a short topping with creamy and fresh ingredients."),
+          t(locale, "Armá las tostadas en capas para sumar contraste.", "Layer the toast for better contrast."),
+          t(locale, "Terminá con hierbas o mostaza si elegiste alguna.", "Finish with herbs or mustard if you selected them.")
         ],
         durationMinutes: 10,
         difficulty: "easy",
@@ -184,13 +184,13 @@ const templates: RecipeTemplate[] = [
       const focus = preview(locale, ingredientIds.filter((id) => id !== "pasta"));
 
       return {
-        title: t(locale, `Pasta de sarten con ${focus}`, `Skillet pasta with ${focus}`),
-        summary: t(locale, "Una version practica para aprovechar pasta con pocos ingredientes.", "A practical version of pasta that works with a small ingredient list."),
+        title: t(locale, `Pasta de sartén con ${focus}`, `Skillet pasta with ${focus}`),
+        summary: t(locale, "Una versión práctica para aprovechar pasta con pocos ingredientes.", "A practical version of pasta that works with a small ingredient list."),
         steps: [
-          t(locale, "Hierve la pasta hasta dejarla apenas al dente.", "Boil the pasta until just al dente."),
-          t(locale, "En otra sarten concentra sabor con la base aromatica.", "In another pan, build flavor with your aromatic base."),
-          t(locale, "Suma la pasta cocida y mezcla hasta integrar.", "Add the cooked pasta and toss until combined."),
-          t(locale, "Termina con queso o hierbas.", "Finish with cheese or herbs.")
+          t(locale, "Herví la pasta hasta dejarla apenas al dente.", "Boil the pasta until just al dente."),
+          t(locale, "En otra sartén concentrá sabor con la base aromática.", "In another pan, build flavor with your aromatic base."),
+          t(locale, "Sumá la pasta cocida y mezclá hasta integrar.", "Add the cooked pasta and toss until combined."),
+          t(locale, "Terminá con queso o hierbas.", "Finish with cheese or herbs.")
         ],
         durationMinutes: 20,
         difficulty: "medium",
@@ -219,12 +219,12 @@ const templates: RecipeTemplate[] = [
 
       return {
         title: t(locale, `Bowl casero de ${base}`, `Homestyle bowl with ${base}`),
-        summary: t(locale, "Pensado para una comida completa, rendidora y facil de repetir.", "Designed as a complete meal that is satisfying and easy to repeat."),
+        summary: t(locale, "Pensado para una comida completa, rendidora y fácil de repetir.", "Designed as a complete meal that is satisfying and easy to repeat."),
         steps: [
-          t(locale, "Cocina el arroz y dejalo suelto.", "Cook the rice and keep it fluffy."),
-          t(locale, "Marca aparte la proteina o las legumbres.", "Cook the protein or legumes separately."),
-          t(locale, "Integra las verduras al final para mantener textura.", "Add the vegetables at the end to keep their texture."),
-          t(locale, "Sirve en bowl y termina con hierbas o limon.", "Serve in a bowl and finish with herbs or lemon.")
+          t(locale, "Cociná el arroz y dejalo suelto.", "Cook the rice and keep it fluffy."),
+          t(locale, "Cociná aparte la proteína o las legumbres.", "Cook the protein or legumes separately."),
+          t(locale, "Integrá las verduras al final para mantener textura.", "Add the vegetables at the end to keep their texture."),
+          t(locale, "Serví en bowl y terminá con hierbas o limón.", "Serve in a bowl and finish with herbs or lemon.")
         ],
         durationMinutes: 18,
         difficulty: "easy",
@@ -245,12 +245,12 @@ const templates: RecipeTemplate[] = [
 
       return {
         title: t(locale, `Ensalada fresca de ${focus}`, `Fresh salad with ${focus}`),
-        summary: t(locale, "Una combinacion fria y flexible para cuando quieres algo liviano pero completo.", "A cool, flexible combination for when you want something light but complete."),
+        summary: t(locale, "Una combinación fría y flexible para cuando querés algo liviano pero completo.", "A cool, flexible combination for when you want something light but complete."),
         steps: [
-          t(locale, "Lava y corta todo en tamaños parejos.", "Wash and cut everything into even sizes."),
-          t(locale, "Combina primero la base verde con lo cremoso.", "Mix the greens with the creamy ingredients first."),
-          t(locale, "Agrega fruta, legumbre o proteina para sumar contraste.", "Add fruit, legumes, or protein for contrast."),
-          t(locale, "Termina con limon o hierbas si las elegiste.", "Finish with lemon or herbs if you selected them.")
+          t(locale, "Lavá y cortá todo en tamaños parejos.", "Wash and cut everything into even sizes."),
+          t(locale, "Combiná primero la base verde con lo cremoso.", "Mix the greens with the creamy ingredients first."),
+          t(locale, "Agregá fruta, legumbre o proteína para sumar contraste.", "Add fruit, legumes, or protein for contrast."),
+          t(locale, "Terminá con limón o hierbas si las elegiste.", "Finish with lemon or herbs if you selected them.")
         ],
         durationMinutes: 8,
         difficulty: "easy",
@@ -272,12 +272,12 @@ const templates: RecipeTemplate[] = [
 
       return {
         title: t(locale, `Wrap tibio de ${focus}`, `Warm wrap with ${focus}`),
-        summary: t(locale, "Una receta movil, practica y muy adaptable a lo que tengas a mano.", "A portable, practical recipe that adapts well to whatever is available."),
+        summary: t(locale, "Una receta portátil, práctica y muy adaptable a lo que tengas a mano.", "A portable, practical recipe that adapts well to whatever is available."),
         steps: [
-          t(locale, "Calienta apenas la tortilla para volverla flexible.", "Warm the tortilla just enough to make it flexible."),
-          t(locale, "Arma un relleno corto con lo mas sabroso de tu seleccion.", "Build a short filling with the most flavorful ingredients you picked."),
-          t(locale, "Enrolla firme y dora si quieres mas textura.", "Roll it tightly and toast it for extra texture if you want."),
-          t(locale, "Corta al medio y sirve.", "Slice it in half and serve.")
+          t(locale, "Calentá apenas la tortilla para volverla flexible.", "Warm the tortilla just enough to make it flexible."),
+          t(locale, "Armá un relleno corto con lo más sabroso de tu selección.", "Build a short filling with the most flavorful ingredients you picked."),
+          t(locale, "Enrollá firme y dorá si querés más textura.", "Roll it tightly and toast it for extra texture if you want."),
+          t(locale, "Cortá al medio y serví.", "Slice it in half and serve.")
         ],
         durationMinutes: 14,
         difficulty: "easy",
@@ -304,13 +304,13 @@ const templates: RecipeTemplate[] = [
       const base = localizedName(locale, ingredientIds[0] ?? "potato");
 
       return {
-        title: t(locale, `Sarten rustica de ${base}`, `Rustic skillet with ${base}`),
-        summary: t(locale, "Con una base de papa o camote, esta opcion resuelve una comida mas casera.", "With potato or sweet potato as the base, this option feels more homestyle."),
+        title: t(locale, `Sartén rústica de ${base}`, `Rustic skillet with ${base}`),
+        summary: t(locale, "Con una base de papa o batata, esta opción resuelve una comida más casera.", "With potato or sweet potato as the base, this option feels more homestyle."),
         steps: [
-          t(locale, "Corta la base en cubos chicos para acelerar la coccion.", "Cut the base into small cubes to speed up cooking."),
-          t(locale, "Dora primero y suma aromatics cuando empiece a ablandarse.", "Brown it first and add aromatics once it starts to soften."),
-          t(locale, "Integra queso, huevos o proteina para volverla plato principal.", "Add cheese, eggs, or protein to turn it into a main dish."),
-          t(locale, "Deja reposar un minuto antes de servir.", "Let it rest for a minute before serving.")
+          t(locale, "Cortá la base en cubos chicos para acelerar la cocción.", "Cut the base into small cubes to speed up cooking."),
+          t(locale, "Dorá primero y sumá los aromáticos cuando empiece a ablandarse.", "Brown it first and add aromatics once it starts to soften."),
+          t(locale, "Integrá queso, huevos o proteína para volverla plato principal.", "Add cheese, eggs, or protein to turn it into a main dish."),
+          t(locale, "Dejá reposar un minuto antes de servir.", "Let it rest for a minute before serving.")
         ],
         durationMinutes: 22,
         difficulty: "medium",
@@ -332,12 +332,12 @@ const templates: RecipeTemplate[] = [
 
       return {
         title: t(locale, `Guiso simple de ${base}`, `Simple ${base} stew`),
-        summary: t(locale, "Una receta rendidora y noble para dias en los que conviene cocinar una sola vez.", "A reliable, filling recipe for days when cooking once matters."),
+        summary: t(locale, "Una receta rendidora y noble para días en los que conviene cocinar una sola vez.", "A reliable, filling recipe for days when cooking once matters."),
         steps: [
-          t(locale, "Comienza con cebolla, ajo y zanahoria para construir base.", "Start with onion, garlic, and carrot to build the base."),
-          t(locale, "Suma la legumbre y cocina hasta integrar sabores.", "Add the legume and cook until the flavors come together."),
-          t(locale, "Corrige espesor con un poco mas de agua si hace falta.", "Adjust the thickness with a little more water if needed."),
-          t(locale, "Termina con hierbas para dar frescura.", "Finish with herbs for freshness.")
+          t(locale, "Empezá con cebolla, ajo y zanahoria para construir base.", "Start with onion, garlic, and carrot to build the base."),
+          t(locale, "Sumá la legumbre y cociná hasta integrar sabores.", "Add the legume and cook until the flavors come together."),
+          t(locale, "Corregí el espesor con un poco más de agua si hace falta.", "Adjust the thickness with a little more water if needed."),
+          t(locale, "Terminá con hierbas para dar frescura.", "Finish with herbs for freshness.")
         ],
         durationMinutes: 25,
         difficulty: "medium",
@@ -358,13 +358,13 @@ const templates: RecipeTemplate[] = [
       const base = localizedName(locale, ingredientIds[0] ?? "chicken");
 
       return {
-        title: t(locale, `Plato express de ${base}`, `Quick ${base} plate`),
-        summary: t(locale, "Un plato principal rapido que prioriza coccion directa y acompañamientos cortos.", "A quick main dish focused on direct cooking and short sides."),
+        title: t(locale, `Plato exprés de ${base}`, `Quick ${base} plate`),
+        summary: t(locale, "Un plato principal rápido que prioriza la cocción directa y acompañamientos cortos.", "A quick main dish focused on direct cooking and short sides."),
         steps: [
-          t(locale, "Seca y cocina la proteina con fuego firme para dorar.", "Dry and cook the protein over solid heat so it browns."),
-          t(locale, "Aprovecha la misma sarten para sumar verduras.", "Use the same pan to add vegetables."),
-          t(locale, "Balancea con limon o hierbas hacia el final.", "Balance it with lemon or herbs toward the end."),
-          t(locale, "Sirve apenas salga del fuego.", "Serve it as soon as it comes off the heat.")
+          t(locale, "Secá y cociná la proteína con fuego firme para dorar.", "Dry and cook the protein over solid heat so it browns."),
+          t(locale, "Aprovechá la misma sartén para sumar verduras.", "Use the same pan to add vegetables."),
+          t(locale, "Equilibrá con limón o hierbas hacia el final.", "Balance it with lemon or herbs toward the end."),
+          t(locale, "Serví apenas salga del fuego.", "Serve it as soon as it comes off the heat.")
         ],
         durationMinutes: 18,
         difficulty: "easy",
@@ -391,13 +391,13 @@ const templates: RecipeTemplate[] = [
       const focus = preview(locale, ingredientIds.filter((id) => !["milk", "yogurt"].includes(id)));
 
       return {
-        title: t(locale, `Vaso frio de ${focus}`, `Smooth blend with ${focus}`),
+        title: t(locale, `Licuado frío de ${focus}`, `Smooth blend with ${focus}`),
         summary: t(locale, "Funciona como desayuno, merienda o salida dulce sin agregar complejidad.", "Works as breakfast, a snack, or a sweet reset without much effort."),
         steps: [
-          t(locale, "Enfria o trocea la fruta para ganar textura.", "Chill or cut the fruit for better texture."),
-          t(locale, "Licua con la base lactea hasta que quede cremoso.", "Blend it with the dairy base until creamy."),
-          t(locale, "Ajusta dulzor con miel o chocolate si los elegiste.", "Adjust sweetness with honey or chocolate if you picked them."),
-          t(locale, "Sirve de inmediato.", "Serve immediately.")
+          t(locale, "Enfriá o trozá la fruta para ganar textura.", "Chill or cut the fruit for better texture."),
+          t(locale, "Licuá con la base láctea hasta que quede cremoso.", "Blend it with the dairy base until creamy."),
+          t(locale, "Ajustá el dulzor con miel o chocolate si los elegiste.", "Adjust sweetness with honey or chocolate if you picked them."),
+          t(locale, "Serví de inmediato.", "Serve immediately.")
         ],
         durationMinutes: 6,
         difficulty: "easy",
@@ -425,12 +425,12 @@ const templates: RecipeTemplate[] = [
 
       return {
         title: t(locale, `Bocados dulces con ${focus}`, `Sweet skillet bites with ${focus}`),
-        summary: t(locale, "Una salida casera cuando tienes base para masa y algo dulce para acompañar.", "A homemade option whenever you have a batter base and something sweet to finish it."),
+        summary: t(locale, "Una salida casera cuando tenés base para masa y algo dulce para acompañar.", "A homemade option whenever you have a batter base and something sweet to finish it."),
         steps: [
-          t(locale, "Haz una mezcla simple con harina y la base liquida.", "Make a simple batter with the flour and liquid base."),
-          t(locale, "Agrega fruta o chocolate para integrar el sabor.", "Add fruit or chocolate so the flavor is built in."),
-          t(locale, "Cocina porciones chicas en una sarten apenas engrasada.", "Cook small portions in a lightly greased pan."),
-          t(locale, "Termina con miel o fruta fresca.", "Finish with honey or fresh fruit.")
+          t(locale, "Hacé una mezcla simple con harina y la base líquida.", "Make a simple batter with the flour and liquid base."),
+          t(locale, "Agregá fruta o chocolate para integrar el sabor.", "Add fruit or chocolate so the flavor is built in."),
+          t(locale, "Cociná porciones chicas en una sartén apenas engrasada.", "Cook small portions in a lightly greased pan."),
+          t(locale, "Terminá con miel o fruta fresca.", "Finish with honey or fresh fruit.")
         ],
         durationMinutes: 16,
         difficulty: "medium",
@@ -447,12 +447,12 @@ const templates: RecipeTemplate[] = [
 
       return {
         title: t(locale, `Salteado salvavidas con ${focus}`, `No-fuss skillet with ${focus}`),
-        summary: t(locale, "Una receta flexible para salir adelante con lo que ya tienes.", "A flexible recipe that gets the job done with what you already have."),
+        summary: t(locale, "Una receta flexible para salir adelante con lo que ya tenés.", "A flexible recipe that gets the job done with what you already have."),
         steps: [
-          t(locale, "Ordena los ingredientes desde los mas firmes a los mas delicados.", "Arrange the ingredients from firmest to most delicate."),
-          t(locale, "Cocina en tandas cortas para no perder textura.", "Cook in short batches so the texture stays lively."),
-          t(locale, "Une todo al final y ajusta con la despensa base.", "Bring everything together at the end and season with your pantry basics."),
-          t(locale, "Sirve bien caliente.", "Serve it hot.")
+          t(locale, "Ordená los ingredientes de los más firmes a los más delicados.", "Arrange the ingredients from firmest to most delicate."),
+          t(locale, "Cociná en tandas cortas para no perder textura.", "Cook in short batches so the texture stays lively."),
+          t(locale, "Uní todo al final y ajustá con la despensa base.", "Bring everything together at the end and season with your pantry basics."),
+          t(locale, "Serví bien caliente.", "Serve it hot.")
         ],
         durationMinutes: 15,
         difficulty: "easy",
@@ -466,7 +466,7 @@ const templateMap = new Map(templates.map((template) => [template.id, template])
 
 export function buildRecipeBatch(selectedIngredientIds: string[]) {
   const context = createContext(selectedIngredientIds);
-  const batchId = createId("batch");
+  const batchId = createRecipeId("batch");
 
   const rankedTemplates = templates
     .map((template) => ({ template, score: template.score(context) }))
@@ -483,7 +483,7 @@ export function buildRecipeBatch(selectedIngredientIds: string[]) {
     .filter((template): template is RecipeTemplate => Boolean(template));
 
   return selectedTemplates.map<StoredRecipe>((template) => ({
-    id: createId(template.id),
+    id: createRecipeId(template.id),
     batchId,
     templateId: template.id,
     ingredientIds: template.buildIngredientIds(context),
@@ -494,9 +494,25 @@ export function buildRecipeBatch(selectedIngredientIds: string[]) {
 }
 
 export function materializeRecipe(recipe: StoredRecipe, locale: Locale): MaterializedRecipe {
-  const template = templateMap.get(recipe.templateId) ?? templateMap.get("pantry-mix");
+  if (recipe.generated) {
+    const { ingredients, badge, locale: _locale, ...details } = recipe.generated;
+
+    return {
+      ...details,
+      id: recipe.id,
+      batchId: recipe.batchId,
+      ingredients: ingredients.flatMap(({ id, quantity }) => {
+        const ingredient = ingredientMap.get(id);
+        return ingredient ? { id, emoji: ingredient.emoji, name: ingredient.label[locale], quantity } : [];
+      }),
+      badgeKeys: [badge],
+      createdAt: recipe.createdAt,
+      isFavorite: recipe.isFavorite
+    };
+  }
+
+  const template = templateMap.get(recipe.templateId ?? "pantry-mix") ?? templateMap.get("pantry-mix");
   const ingredientIds = recipe.ingredientIds.length > 0 ? recipe.ingredientIds : recipe.selectedIngredientIds;
-  const ingredientNames = localizedNames(locale, ingredientIds);
   const rendered = template!.render(recipe, locale, ingredientIds);
 
   return {
@@ -504,7 +520,7 @@ export function materializeRecipe(recipe: StoredRecipe, locale: Locale): Materia
     batchId: recipe.batchId,
     title: rendered.title,
     summary: rendered.summary,
-    ingredients: ingredientNames,
+    ingredients: getIngredients(ingredientIds).map(({ id, emoji, label }) => ({ id, emoji, name: label[locale] })),
     steps: rendered.steps,
     durationMinutes: rendered.durationMinutes,
     difficulty: rendered.difficulty,

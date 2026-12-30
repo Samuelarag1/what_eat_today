@@ -2,109 +2,151 @@ import { AppStrings, Locale } from "@/types/domain";
 
 export const translations: Record<Locale, AppStrings> = {
   es: {
-    home: {
-      eyebrow: "Expo + offline first",
-      title: "Que comer hoy sin depender de internet",
-      subtitle:
-        "Elige los ingredientes que tienes y la app te propone ideas realistas, rapidas y guardadas en tu dispositivo.",
-      offlineBadge: "Sin conexion",
-      searchPlaceholder: "Buscar ingredientes",
-      selectedTitle: "Seleccionados",
-      availableTitle: "Ingredientes disponibles",
-      selectedEmpty: "Todavia no seleccionaste ingredientes.",
+    tabs: { cook: "Cocinar", favorites: "Favoritas", history: "Historial" },
+    cook: {
+      title: "¿Qué comemos hoy?",
+      subtitle: "Marcá lo que tenés en casa y te damos ideas.",
+      searchPlaceholder: "Buscar ingrediente",
+      clearSearch: "Borrar búsqueda",
+      allCategories: "Todo",
+      emptySearchTitle: "No encontramos ese ingrediente",
+      emptySearchText: "Probá con otro nombre o mirá la lista completa.",
+      showAll: "Ver todos",
       clearSelection: "Limpiar",
-      generate: "Generar 3 ideas",
-      helper: "Generacion local, historial persistente y una base lista para crecer en Expo.",
-      pantryNote: "La app asume agua, aceite, sal y pimienta como despensa base.",
-      needMoreIngredients: "Selecciona al menos 2 ingredientes para sugerir recetas.",
-      generatedTitle: "Ideas para hoy",
-      favoritesTitle: "Favoritas",
-      historyTitle: "Historial reciente",
-      emptySearch: "No encontramos ingredientes con esa busqueda.",
-      emptyHistory: "Todavia no generaste recetas en este dispositivo.",
-      emptyFavorites: "Marca favoritas para tener acceso rapido a tus mejores combinaciones.",
-      clearHistory: "Borrar historial",
-      localeEs: "ES",
-      localeEn: "EN",
-      generating: "Armando combinaciones offline...",
-      generatedReady: "Listo. Ya tienes 3 recetas nuevas."
+      remove: "Quitar",
+      seeIdeas: "Ver ideas",
+      pickOneMore: "Elegí 1 más",
+      generating: "Pensando recetas…",
+      cancel: "Cancelar"
+    },
+    ideas: {
+      title: (count) => (count === 1 ? "Una idea para hoy" : `${count} ideas para hoy`),
+      with: "Con",
+      offlineNotice: "No pudimos conectarnos, así que te dejamos ideas básicas, sin cantidades. Volvé a intentar en un rato.",
+      missingTitle: "Estas ideas ya no están",
+      missingText: "Elegí tus ingredientes y armamos otras.",
+      goCook: "Elegir ingredientes"
+    },
+    favorites: {
+      emptyTitle: "Todavía no guardaste recetas",
+      emptyText: "Tocá el corazón de una receta para encontrarla acá."
+    },
+    history: {
+      clear: "Borrar",
+      cleared: "Historial borrado. Tus favoritas siguen guardadas.",
+      undo: "Deshacer",
+      emptyTitle: "Tu historial está vacío",
+      emptyText: "Las ideas que generes van a aparecer acá."
     },
     recipe: {
       ingredients: "Ingredientes",
-      steps: "Pasos",
-      open: "Ver detalle",
-      close: "Cerrar",
-      toggleFavorite: "Guardar",
-      toggledFavorite: "Favorita",
+      steps: "Paso a paso",
+      stepsHint: "Tocá cada paso cuando lo termines.",
+      pantryNote: "Además: agua, aceite, sal y pimienta.",
+      servings: "porciones",
+      aiNote: "Receta creada con inteligencia artificial. Fijate que no tenga nada que te haga mal y que las carnes y los huevos queden bien cocidos.",
+      back: "Volver",
+      addFavorite: "Guardar en favoritas",
+      removeFavorite: "Quitar de favoritas",
       minutes: "min",
-      difficultyEasy: "Facil",
+      difficultyEasy: "Fácil",
       difficultyMedium: "Media",
-      createdAt: "Guardada",
-      noConnection: "No usa red ni backend",
-      detailTitle: "Detalle"
+      missingTitle: "No encontramos esta receta",
+      missingText: "Puede que la hayas borrado del historial."
+    },
+    categories: {
+      protein: "Proteínas",
+      vegetable: "Verduras",
+      carb: "Carbohidratos",
+      dairy: "Lácteos",
+      legume: "Legumbres",
+      fruit: "Frutas",
+      condiment: "Condimentos",
+      herb: "Hierbas"
     },
     badges: {
-      fast: "rapida",
-      balanced: "equilibrada",
-      fresh: "fresca",
-      comfort: "casera",
-      protein: "proteica",
-      sweet: "dulce",
-      veggie: "vegetal",
-      mealprep: "rendidora"
+      fast: "Rápida",
+      balanced: "Equilibrada",
+      fresh: "Fresca",
+      comfort: "Casera",
+      protein: "Proteica",
+      sweet: "Dulce",
+      veggie: "Con vegetales",
+      mealprep: "Rendidora"
     }
   },
   en: {
-    home: {
-      eyebrow: "Expo + offline first",
-      title: "What to cook today without relying on internet",
-      subtitle:
-        "Pick the ingredients you have and the app builds realistic, quick ideas stored directly on your device.",
-      offlineBadge: "Offline",
+    tabs: { cook: "Cook", favorites: "Favorites", history: "History" },
+    cook: {
+      title: "What are we eating today?",
+      subtitle: "Pick what you have at home and get ideas.",
       searchPlaceholder: "Search ingredients",
-      selectedTitle: "Selected",
-      availableTitle: "Available ingredients",
-      selectedEmpty: "You have not selected ingredients yet.",
+      clearSearch: "Clear search",
+      allCategories: "All",
+      emptySearchTitle: "We couldn't find that ingredient",
+      emptySearchText: "Try another name or browse the full list.",
+      showAll: "Show all",
       clearSelection: "Clear",
-      generate: "Generate 3 ideas",
-      helper: "Local generation, persistent history, and a cleaner Expo foundation.",
-      pantryNote: "The app assumes water, oil, salt, and pepper as pantry basics.",
-      needMoreIngredients: "Select at least 2 ingredients to suggest recipes.",
-      generatedTitle: "Ideas for today",
-      favoritesTitle: "Favorites",
-      historyTitle: "Recent history",
-      emptySearch: "No ingredients matched that search.",
-      emptyHistory: "You have not generated recipes on this device yet.",
-      emptyFavorites: "Mark favorites to keep your best combinations nearby.",
-      clearHistory: "Clear history",
-      localeEs: "ES",
-      localeEn: "EN",
-      generating: "Building offline combinations...",
-      generatedReady: "Done. You already have 3 new recipes."
+      remove: "Remove",
+      seeIdeas: "See ideas",
+      pickOneMore: "Pick 1 more",
+      generating: "Thinking up recipes…",
+      cancel: "Cancel"
+    },
+    ideas: {
+      title: (count) => (count === 1 ? "One idea for today" : `${count} ideas for today`),
+      with: "With",
+      offlineNotice: "We couldn't connect, so here are some basic ideas without quantities. Try again in a while.",
+      missingTitle: "These ideas are gone",
+      missingText: "Pick your ingredients and we'll make new ones.",
+      goCook: "Pick ingredients"
+    },
+    favorites: {
+      emptyTitle: "No saved recipes yet",
+      emptyText: "Tap the heart on a recipe to find it here."
+    },
+    history: {
+      clear: "Clear",
+      cleared: "History cleared. Your favorites are still saved.",
+      undo: "Undo",
+      emptyTitle: "Your history is empty",
+      emptyText: "Ideas you generate will show up here."
     },
     recipe: {
       ingredients: "Ingredients",
       steps: "Steps",
-      open: "Open details",
-      close: "Close",
-      toggleFavorite: "Save",
-      toggledFavorite: "Favorite",
+      stepsHint: "Tap each step when you finish it.",
+      pantryNote: "Plus: water, oil, salt, and pepper.",
+      servings: "servings",
+      aiNote: "Recipe created with artificial intelligence. Check that it has nothing you can't eat, and that meat and eggs are cooked through.",
+      back: "Back",
+      addFavorite: "Save to favorites",
+      removeFavorite: "Remove from favorites",
       minutes: "min",
       difficultyEasy: "Easy",
       difficultyMedium: "Medium",
-      createdAt: "Saved",
-      noConnection: "No network or backend required",
-      detailTitle: "Details"
+      missingTitle: "We couldn't find this recipe",
+      missingText: "You may have cleared it from your history."
+    },
+    categories: {
+      protein: "Protein",
+      vegetable: "Vegetables",
+      carb: "Carbs",
+      dairy: "Dairy",
+      legume: "Legumes",
+      fruit: "Fruit",
+      condiment: "Condiments",
+      herb: "Herbs"
     },
     badges: {
-      fast: "fast",
-      balanced: "balanced",
-      fresh: "fresh",
-      comfort: "comfort",
-      protein: "protein",
-      sweet: "sweet",
-      veggie: "veggie",
-      mealprep: "batch-ready"
+      fast: "Fast",
+      balanced: "Balanced",
+      fresh: "Fresh",
+      comfort: "Comfort",
+      protein: "Protein",
+      sweet: "Sweet",
+      veggie: "Veggie",
+      mealprep: "Batch-ready"
     }
   }
 };

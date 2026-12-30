@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Que Comemos Hoy",
+    "name": "Qué Comemos Hoy",
     "slug": "que-comemos-hoy",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./public/icon-512.png",
     "scheme": "quecomemoshoy",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
